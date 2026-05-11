@@ -1,0 +1,118 @@
+{
+  "name": "tsperf-type-lens",
+  "displayName": "TSPerf Type Lens",
+  "description": "Inline TypeScript type complexity and resolution-time metrics for VS Code.",
+  "version": "0.1.0",
+  "publisher": "omercelik",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omercelik/tsperf-type-lens"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "typescript",
+    "performance",
+    "tsperf",
+    "type complexity",
+    "codelens"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onCommand:tsperfTypeLens.analyzeActiveFile",
+    "onCommand:tsperfTypeLens.refresh",
+    "onCommand:tsperfTypeLens.showDetails"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tsperfTypeLens.analyzeActiveFile",
+        "title": "TSPerf: Analyze Active TypeScript File"
+      },
+      {
+        "command": "tsperfTypeLens.refresh",
+        "title": "TSPerf: Refresh Type Metrics"
+      },
+      {
+        "command": "tsperfTypeLens.showDetails",
+        "title": "TSPerf: Show Type Details"
+      }
+    ],
+    "configuration": {
+      "title": "TSPerf Type Lens",
+      "properties": {
+        "tsperfTypeLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline TSPerf Type Lens metrics for TypeScript declarations."
+        },
+        "tsperfTypeLens.maxDeclarations": {
+          "type": "number",
+          "default": 80,
+          "minimum": 1,
+          "maximum": 500,
+          "description": "Maximum declarations to analyze per file."
+        },
+        "tsperfTypeLens.highComplexityThreshold": {
+          "type": "number",
+          "default": 140,
+          "minimum": 1,
+          "description": "Complexity score at which a type is considered high pressure."
+        },
+        "tsperfTypeLens.veryHighComplexityThreshold": {
+          "type": "number",
+          "default": 320,
+          "minimum": 1,
+          "description": "Complexity score at which a type is considered very high pressure."
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "tsperfTypeLens.analyzeActiveFile",
+          "when": "editorLangId == typescript || editorLangId == typescriptreact",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "tsperfTypeLens.analyzeActiveFile",
+          "when": "editorLangId == typescript || editorLangId == typescriptreact"
+        },
+        {
+          "command": "tsperfTypeLens.refresh",
+          "when": "editorLangId == typescript || editorLangId == typescriptreact"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "bundle": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outfile=out/src/extension.js --sourcemap",
+    "watch": "tsc -w -p .",
+    "analyze:sample": "npm run compile && node out/src/cli.js sample/complex.ts",
+    "test": "vitest run",
+    "prepackage": "npm run compile && npm run bundle",
+    "package": "vsce package --no-dependencies --out tsperf-type-lens-0.1.0.vsix"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.6.1",
+    "esbuild": "^0.28.0",
+    "vitest": "^3.2.4"
+  }
+}

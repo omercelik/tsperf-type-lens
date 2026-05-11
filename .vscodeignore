@@ -1,0 +1,14 @@
+.git/**
+.github/**
+.vscode/**
+node_modules/**
+out/**/*.map
+out/src/analyzerCore.js
+out/src/cli.js
+src/**
+test/**
+sample/**
+*.vsix
+tsconfig.json
+vitest.config.ts
+package-lock.json
